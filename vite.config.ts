@@ -15,22 +15,17 @@ export default defineConfig({
   run: {
     tasks: {
       docs: {
-        command: "vp exec vitepress dev docs --host",
+        command: "vpr docs:dev",
         dependsOn: ["build"],
         cache: false,
+      },
+      "docs:build": {
+        command: "vpx vitepress build docs",
+        dependsOn: ["build"],
       },
       "docs:preview": {
-        command: "vp exec vitepress preview docs --host",
-        dependsOn: ["build"],
-        cache: false,
-      },
-      "pack:docs": {
-        command: "vp exec vitepress build docs",
-        dependsOn: ["build"],
-      },
-      release: {
-        command: "vp exec semantic-release",
-        dependsOn: ["build"],
+        command: "vpx vitepress preview docs",
+        dependsOn: ["docs:build"],
       },
     },
   },

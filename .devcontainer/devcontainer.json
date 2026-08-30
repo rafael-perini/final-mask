@@ -10,12 +10,21 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["streetsidesoftware.code-spell-checker", "VoidZero.vite-plus-extension-pack"],
+      "extensions": [
+        "streetsidesoftware.code-spell-checker",
+        "VoidZero.vite-plus-extension-pack",
+        "Vue.volar",
+        "ms-vscode.live-server",
+        "stryker-mutator.stryker-mutator",
+        "ms-playwright.playwright"
+      ],
       "settings": {
-        "js/ts.preferences.importModuleSpecifier": "non-relative"
+        "js/ts.preferences.importModuleSpecifier": "non-relative",
+        "vue.server.includeLanguages": ["vue", "markdown"],
+        "cSpell.language": "en"
       }
     }
-  }
+  },
 
   // Features to add to the dev container. More info: https://containers.dev/features.
   // "features": {},
@@ -23,8 +32,13 @@
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   // "forwardPorts": [],
 
+  "onCreateCommand": "export DEBIAN_FRONTEND=noninteractive && sudo apt-get update && sudo apt-get -y install --no-install-recommends graphviz",
+
   // Use 'postCreateCommand' to run commands after the container is created.
-  // "postCreateCommand": "yarn install",
+  "postCreateCommand": {
+    "install": "vp install",
+    "setup": "vp env setup"
+  }
 
   // Configure tool-specific properties.
   // "customizations": {},

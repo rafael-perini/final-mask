@@ -1,4 +1,5 @@
 import { defineConfig } from "vitepress";
+import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-icons";
 
 const pkg = require("../../package.json");
 
@@ -8,9 +9,30 @@ export default defineConfig({
   description: "Browser Friendly Masked Input",
   base: "/final-mask/",
   head: [["link", { rel: "icon", href: "/final-mask/favicon.ico" }]],
+  lastUpdated: true,
+  cleanUrls: true,
+  sitemap: {
+    hostname: "https://rafael-perini.github.io/final-mask/",
+  },
+  markdown: {
+    config(md) {
+      md.use(groupIconMdPlugin);
+    },
+  },
+  vite: {
+    plugins: [groupIconVitePlugin()],
+    // TODO: check if needed
+    ssr: {
+      noExternal: [/\.css$/],
+    },
+  },
   themeConfig: {
     logo: "/logo.png",
+    siteTitle: "final-mask",
     search: { provider: "local" },
+    editLink: {
+      pattern: "https://github.com/rafael-perini/final-mask/edit/main/docs/:path",
+    },
     nav: [
       { text: "Home", link: "/" },
       { text: "Examples", link: "/examples/" },
@@ -19,8 +41,8 @@ export default defineConfig({
         text: `v${pkg.version}`,
         items: [
           {
-            text: "Changelog",
-            link: "https://github.com/rafael-perini/final-mask/blob/main/CHANGELOG.md",
+            text: "Releases",
+            link: "https://github.com/rafael-perini/final-mask/releases",
           },
           {
             text: "Contributing",
