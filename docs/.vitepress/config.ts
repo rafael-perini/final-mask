@@ -21,10 +21,6 @@ export default defineConfig({
   },
   vite: {
     plugins: [groupIconVitePlugin()],
-    // TODO: check if needed
-    ssr: {
-      noExternal: [/\.css$/],
-    },
   },
   themeConfig: {
     logo: "/logo.png",

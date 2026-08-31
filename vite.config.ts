@@ -46,6 +46,7 @@ export default defineConfig({
     clearMocks: true,
     environment: "jsdom",
     coverage: { reporter: ["text"] },
+    include: ["src/**/*.{test,spec}.?(c|m)[jt]s?(x)"],
     setupFiles: ["src/__tests__/setup.ts"],
   },
 });
