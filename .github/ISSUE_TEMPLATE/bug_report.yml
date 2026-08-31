@@ -2,7 +2,7 @@ name: 🐞 Bug report
 description: Report an issue with Final-mask
 labels: [pending triage]
 type: Bug
-title: 'BUG | `functionName` | '
+title: "BUG | `functionName` | "
 body:
   - type: markdown
     attributes:
