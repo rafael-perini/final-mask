@@ -155,6 +155,7 @@ vite.config.ts.timestamp-*
 
 # Stryker
 .stryker*
+reports
 
 # stryker temp files
 .stryker-tmp
