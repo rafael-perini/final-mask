@@ -53,7 +53,7 @@
     "jsdom": "^29.1.1",
     "semantic-release": "^25.0.5",
     "typescript": "^6.0.3",
-    "vite-plus": "^0.2.1",
+    "vite-plus": "^1.5.1",
     "vitepress": "^1.6.4",
     "vue": "^3.5.38"
   },
